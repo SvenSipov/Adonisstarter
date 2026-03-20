@@ -23,6 +23,22 @@
         Comments
       </h2>
 
+        <div class="post-comment-form">
+        @form({ route: 'comments.store', routeParams: post, method: 'POST' })
+          <div>
+            @field.root({ name: 'content' })
+              @!textarea.control({ rows: 3, placeholder: 'Share your thoughts...' })
+              @!field.error()
+            @end
+          </div>
+
+          <div>
+            @!button({ text: 'Post comment', type: 'submit' })
+          </div>
+        @end
+      </div>
+
+
       @each(comment in post.comments)
       <div class="comment-item">
         <p> {{ comment.content }} </p>

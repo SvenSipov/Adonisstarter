@@ -13,7 +13,11 @@ import router from '@adonisjs/core/services/router'
 
 router.on('/').render('pages/home').as('home')
 router.get('/posts', [controllers.Posts, 'index'])
+router.get('posts/create', [controllers.Posts, 'create']).use(middleware.auth())
+router.get('posts/store', [controllers.Posts, 'store']).use(middleware.auth())
+
 router.get('/posts/:id', [controllers.Posts, 'show'])
+router.post('/posts/:id/comments', [controllers.Comments, 'store']).use(middleware.auth())
 
 router
   .group(() => {
