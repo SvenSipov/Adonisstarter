@@ -1,0 +1,22 @@
+@layout()
+  <div class="container">
+    <div>
+      <h1>
+        {{ post.title }}
+      </h1>
+    </div>
+
+    <div class="post">
+      <div class="post-meta">
+        <div>By {{ post.user.fullName }}</div>
+
+        <span>.</span>
+        <div><a href="{{ post.url }}" target="_blank">{{post.url}}</a></div>
+      </div>
+
+      <div class="post-summary">
+        {{ post.summary }}
+      </div>
+    </div>
+  </div>
+@end
