@@ -1,29 +1,44 @@
 @layout()
 <div class="container">
   <div>
-    <h1>
-      {{ post.title }}
-    </h1>
+    @!link({
+      route: 'posts.index',
+      text: '&lsaquo; Go back to posts listing'
+    })
+    <h1>{{ post.title }}</h1>
   </div>
 
   <div class="post">
     <div class="post-meta">
       <div>By {{ post.user.fullName }}</div>
-
       <span>.</span>
-      <div><a href="{{ post.url }}" target="_blank">{{post.url}}</a></div>
+      <div><a href="{{ post.url }}" target="_blank">{{ post.url }}</a></div>
     </div>
 
     <div class="post-summary">
       {{ post.summary }}
     </div>
 
-    <div class="post-comments">
-      <h2>
-        Comments
-      </h2>
+    <div class="post-actions">
+      @if(canEdit)
+       @!link({
+          route: 'posts.edit',
+          routeParams: post,
+          text: 'Edit post',
+        })
+      @end
+      @if(canEdit)
+       <span>.</span>
+        @form({ route: 'posts.destroy', routeParams: post, method: 'DELETE' })
+          @!button({ text: 'Delete', class: 'destructive' })
+        @end
+      @end
+    </div>
 
-        <div class="post-comment-form">
+    <div class="post-comments">
+      <h2>Comments</h2>
+
+      <div class="post-comment-form">
         @form({ route: 'comments.store', routeParams: post, method: 'POST' })
           <div>
             @field.root({ name: 'content' })
@@ -31,24 +46,30 @@
               @!field.error()
             @end
           </div>
-
           <div>
             @!button({ text: 'Post comment', type: 'submit' })
           </div>
         @end
       </div>
 
-
       @each(comment in post.comments)
-      <div class="comment-item">
-        <p> {{ comment.content }} </p>
-        <div class="comment-meta">
-          By {{ comment.user.fullName }} on {{ comment.createdAt.toFormat('MMM dd, yyyy') }}
+        <div class="comment-item">
+          <p>{{ comment.content }}</p>
+          <div class="comment-meta">
+            By {{ comment.user.fullName }} on {{ comment.createdAt.toFormat('MMM dd, yyyy') }}
+          </div>
+          <div class="comment-actions">
+            @if(canDelete)
+              @form({ route: 'comments.destroy', routeParams: [comment.id], method: 'DELETE' })
+                @!button({ type: 'submit', text: 'Delete', class: 'destructive' })
+              @end
+            @end
+          </div>
         </div>
-      </div>
       @else
-      <p> No comments yet. </p>
+        <p>No comments yet.</p>
       @end
+
     </div>
   </div>
 </div>
