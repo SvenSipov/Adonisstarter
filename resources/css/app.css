@@ -249,7 +249,7 @@ button:hover {
 
 .button{
 
-  background-color: #fb2c36;
+  background-color: #454545;
 }
 
 .post-item {
@@ -297,7 +297,7 @@ button:hover {
 }
 .post-actions button {
   padding: 0;
-  background: none;
+  background: rgb(65, 12, 145);
   cursor: pointer;
 }
 

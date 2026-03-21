@@ -20,14 +20,14 @@
     </div>
 
     <div class="post-actions">
-      @if(canEdit)
+        @can('PostPolicy.edit', post)
        @!link({
           route: 'posts.edit',
           routeParams: post,
           text: 'Edit post',
         })
       @end
-      @if(canEdit)
+        @can('PostPolicy.delete', post)
        <span>.</span>
         @form({ route: 'posts.destroy', routeParams: post, method: 'DELETE' })
           @!button({ text: 'Delete', class: 'destructive' })
